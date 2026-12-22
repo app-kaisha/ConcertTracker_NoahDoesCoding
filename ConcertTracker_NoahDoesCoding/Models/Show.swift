@@ -59,3 +59,5 @@ final class Show {
     return Text(sample.artistName)
         .modelContainer(container)
 }
+
+
