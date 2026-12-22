@@ -7,10 +7,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AttendedView: View {
     
-    @State private var shows: [Show] = []
+    @Query private var shows: [Show]
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
         NavigationStack {
@@ -20,7 +22,7 @@ struct AttendedView: View {
             .navigationTitle("Attended")
             .toolbar {
                 Button("Add show!", systemImage: "plus") {
-                    shows.append(
+                    modelContext.insert(
                         Show(
                             artistName: "RadioHead",
                             venueName: "Maddison Garden",
@@ -37,4 +39,5 @@ struct AttendedView: View {
 
 #Preview {
     AttendedView()
+        .modelContainer(for: Show.self, inMemory: true)
 }

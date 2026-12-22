@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct ConcertTracker_NoahDoesCodingApp: App {
@@ -14,5 +15,6 @@ struct ConcertTracker_NoahDoesCodingApp: App {
         WindowGroup {
             AttendedView()
         }
+        .modelContainer(for:Show.self)
     }
 }
