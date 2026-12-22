@@ -12,7 +12,7 @@ import SwiftUI
 struct ConcertTracker_NoahDoesCodingApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AttendedView()
         }
     }
 }
