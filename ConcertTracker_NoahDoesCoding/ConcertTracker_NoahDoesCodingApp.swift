@@ -13,7 +13,7 @@ import SwiftData
 struct ConcertTracker_NoahDoesCodingApp: App {
     var body: some Scene {
         WindowGroup {
-            AttendedView()
+            MainTabView()
         }
         .modelContainer(for:Show.self)
     }
