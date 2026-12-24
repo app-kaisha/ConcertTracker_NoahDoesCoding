@@ -25,7 +25,7 @@ struct MarkAttendedSheet: View {
                     .lineLimit(2)
                     .padding(.top)
                 
-                // Star rating view
+                StarRatingView(rating: $viewModel.pendingRating)
                 
                 Text("Optional - you can always add rating later")
                     .font(.caption)
