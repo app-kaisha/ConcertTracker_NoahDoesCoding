@@ -1,0 +1,56 @@
+//
+//  OnboardingNotificationsPage.swift
+//  ConcertTracker_NoahDoesCoding
+//
+//  Created by app-kaihatsusha on 24/12/2026.
+//  Copyright © 2026 app-kaihatsusha. All rights reserved.
+//
+
+import SwiftUI
+import UserNotifications
+
+struct OnboardingNotificationsPage: View {
+    
+    @Binding var notificationsRequested: Bool
+    
+    var body: some View {
+        VStack(spacing: 24) {
+            Spacer()
+            Image(systemName: "bell.circle.fill")
+                .font(.system(size: 90))
+                .foregroundStyle(.orange)
+            Text("Show Reminders")
+                .font(.largeTitle)
+                .bold()
+                .multilineTextAlignment(.center)
+            Text("Get notified before upcoming shows so you're always ready")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            
+            if notificationsRequested {
+                Label("You're all set!", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                    .font(.headline)
+            } else {
+                Button("Enable Notifiations") {
+                    UNUserNotificationCenter.current()
+                        .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+                            DispatchQueue.main.async {
+                                notificationsRequested = true
+                            }
+                        }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            
+            Spacer()
+            Spacer()
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    OnboardingNotificationsPage(notificationsRequested: .constant(false))
+}

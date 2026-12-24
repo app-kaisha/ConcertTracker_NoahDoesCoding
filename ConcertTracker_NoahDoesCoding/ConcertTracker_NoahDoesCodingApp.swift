@@ -11,9 +11,21 @@ import SwiftData
 
 @main
 struct ConcertTracker_NoahDoesCodingApp: App {
+    
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    
+    // TODO: - only for testing - needs removing for shipment
+    init() {
+        UserDefaults.standard.removeObject(forKey: "hasCompletedOnboarding")
+    }
+    
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            if hasCompletedOnboarding {
+                MainTabView()
+            } else {
+                OnboardingView()
+            }
         }
         .modelContainer(for:Show.self)
     }
